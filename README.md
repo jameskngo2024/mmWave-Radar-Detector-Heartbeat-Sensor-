@@ -56,7 +56,9 @@ Splitting the radar from the screen means the radar node can be placed anywhere,
 | 4 | Wire the radar to the XIAO | ✅ Done (Dec 15, 2026) |
 | 5 | Read live radar data over USB | ✅ Done (Dec 15, 2026) |
 | 6 | Display unit (Arduino GIGA R1 WiFi + Display Shield) | ⏳ Parts ordered (Dec 14, 2026) |
-| — | Wireless link, battery power, enclosure | ⬜ Later |
+| 7 | Wireless link between the radar and display units | ⬜ Sketches added, waiting on the GIGA |
+| 8 | Battery power for both units | ⏳ Parts ordered (Dec 15, 2026) |
+| — | Enclosure, testing | ⬜ Later |
 
 <p align="center">
   <img src="docs/images/radar-bench-test.jpg" alt="XIAO ESP32-S3 on a breadboard wired to an RD-03D radar standing on its edge" width="450">
