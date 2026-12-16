@@ -290,8 +290,12 @@ mmwave-radar-detector/
 │   ├── images/                build photos
 │   └── build-log.md           dated progress notes
 ├── firmware/
-│   └── radar_serial_test/
-│       └── radar_serial_test.ino   Step 5: print radar targets over USB
+│   ├── radar_serial_test/
+│   │   └── radar_serial_test.ino   Step 5: print radar targets over USB
+│   ├── rd03d_xiao_s3_sender/
+│   │   └── rd03d_xiao_s3_sender.ino   radar node: sends targets over Wi-Fi
+│   └── rd03d_giga_receiver/
+│       └── rd03d_giga_receiver.ino    display unit: radar screen + buzzer
 ├── hardware/                  wiring diagrams, schematics (later)
 └── enclosure/                 CAD / STL files (later)
 ```
