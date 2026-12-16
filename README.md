@@ -51,11 +51,18 @@ Splitting the radar from the screen means the radar node can be placed anywhere,
 |---|---|---|
 | 0 | Project started: research and planning | ✅ Done (Oct 31, 2026) |
 | 1 | Choose and order the radar-side parts | ✅ Done (Dec 10, 2026) |
-| 2 | Install Arduino IDE and ESP32 support | ⏳ In progress |
-| 3 | Test the XIAO with Blink | ⬜ Waiting on parts |
-| 4 | Wire the radar to the XIAO | ⬜ Waiting on parts |
-| 5 | Read live radar data over USB | ⬜ Waiting on parts |
-| — | Display unit, wireless link, battery power, enclosure | ⬜ Later |
+| 2 | Install Arduino IDE and ESP32 support | ✅ Done (Dec 10, 2026) |
+| 3 | Test the XIAO with Blink | ✅ Done (Dec 15, 2026) |
+| 4 | Wire the radar to the XIAO | ✅ Done (Dec 15, 2026) |
+| 5 | Read live radar data over USB | ✅ Done (Dec 15, 2026) |
+| 6 | Display unit (Arduino GIGA R1 WiFi + Display Shield) | ⏳ Parts ordered (Dec 14, 2026) |
+| — | Wireless link, battery power, enclosure | ⬜ Later |
+
+<p align="center">
+  <img src="docs/images/radar-bench-test.jpg" alt="XIAO ESP32-S3 on a breadboard wired to an RD-03D radar standing on its edge" width="450">
+  <br>
+  <em>Radar bench test working (Dec 15, 2026): XIAO ESP32-S3 on the breadboard, RD-03D radar standing on edge with its antenna side facing the room.</em>
+</p>
 
 Detailed dated notes are in [`docs/build-log.md`](docs/build-log.md).
 
@@ -90,7 +97,7 @@ The ESP32 family has a lot of similar-looking boards. These are **not** the same
 
 Also check that:
 - The XIAO comes with its **u.FL antenna** (a flexible black patch on a thin cable). The S3 has no built-in antenna, so Wi-Fi barely works without it.
-- The RD-03D comes with its **connector cable**. Its socket is small, so standard jumper wires don't fit it directly.
+- The RD-03D comes with its **connector cable**. Its socket is small, so standard jumper wires don't fit it directly. **Mine arrived with no cable.** The socket is a 4-pin, 1.25 mm pitch connector (Molex PicoBlade compatible, sold on Amazon as "JST 1.25mm 4P"). I bought a kit of 1.25 mm 4-pin pigtails with bare wire on the other end and pushed those ends into the breadboard. Avoid 2.0 mm/Grove and JST-GH cables: they look similar but don't fit.
 
 **About USB cables:** some USB-C cables only carry power, and you can't upload code with those. A cable that can drive a monitor (USB-C on both ends) definitely carries data.
 
@@ -151,6 +158,19 @@ Why it's wired this way:
 - **The radar needs 5 V,** but its data pins use 3.3 V, so they're safe to connect directly to the XIAO.
 - **Don't use D6/D7.** On the XIAO those pins (GPIO43/44) belong to the USB serial port.
 
+### My cable's wire colors
+
+The pigtail colors are random, so I matched each wire to the labels printed next to the radar's socket. On my cable, **red is not power and black is not ground**:
+
+| Wire | Radar pin | XIAO pin |
+|---|---|---|
+| Green | 5V | 5V |
+| Yellow | GND | GND |
+| Black | TX | D0 |
+| Red | RX | D1 |
+
+Always check your own cable against the board's labels, and unplug USB whenever you change wiring.
+
 Full pin notes are in [`docs/wiring.md`](docs/wiring.md).
 
 ---
@@ -171,6 +191,16 @@ Full pin notes are in [`docs/wiring.md`](docs/wiring.md).
    - Moving **left and right** changes the sign of **X**.
    - Walking **away** makes **Y** increase.
    - `--` means that target slot is empty.
+
+### My results (Dec 15, 2026)
+
+It worked on the first upload. First readings, sitting about 30 cm from the radar:
+```
+T1: x=   77 y=  325 v=   0 | T2: -- | T3: --
+T1: x=   71 y=  321 v=  17 | T2: -- | T3: --
+T1: x=   68 y=  264 v=  17 | T2: -- | T3: --
+```
+Walking straight away, Y climbed to about 3000 (3 m), matching the real distance.
 
 ### Troubleshooting
 
@@ -257,6 +287,7 @@ mmwave-radar-detector/
 ├── docs/
 │   ├── parts.md               parts ordered and still needed
 │   ├── wiring.md              pin connections
+│   ├── images/                build photos
 │   └── build-log.md           dated progress notes
 ├── firmware/
 │   └── radar_serial_test/
